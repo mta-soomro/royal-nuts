@@ -12,7 +12,7 @@ export default async function Footer() {
     <footer className="mt-24 bg-navy text-cream/80">
       <div className="container-page grid gap-10 py-14 md:grid-cols-4">
         <div className="md:col-span-1">
-          <Logo light />
+          <Logo footer />
           <p className="mt-4 text-sm">{site.slogan}</p>
         </div>
         <div>
