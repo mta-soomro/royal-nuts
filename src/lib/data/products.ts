@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { getSupabaseServerClient, hasSupabaseConfig } from "@/lib/supabase/server";
+import { applyCatalogLabels } from "@/lib/catalog-labels";
 import { SAMPLE_PRODUCTS } from "@/lib/sample-products";
 import type { Product } from "@/lib/types";
 
@@ -11,14 +12,14 @@ export function startingPrice(p: Product): number | null {
 }
 
 const loadAll = cache(async (): Promise<Product[]> => {
-  if (!hasSupabaseConfig) return SAMPLE_PRODUCTS;
+  if (!hasSupabaseConfig) return applyCatalogLabels(SAMPLE_PRODUCTS);
   const { data, error } = await getSupabaseServerClient()
     .from("products")
     .select("id, data")
     .eq("active", true);
   if (error) throw new Error(`Could not load products from Supabase: ${error.message}`);
-  if (!data.length) return SAMPLE_PRODUCTS;
-  return data.map((row) => ({ ...(row.data as Omit<Product, "id">), id: row.id }));
+  if (!data.length) return applyCatalogLabels(SAMPLE_PRODUCTS);
+  return applyCatalogLabels(data.map((row) => ({ ...(row.data as Omit<Product, "id">), id: row.id })));
 });
 
 export interface ProductQuery {

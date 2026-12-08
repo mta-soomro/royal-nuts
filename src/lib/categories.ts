@@ -11,6 +11,7 @@ export const CATEGORIES: Category[] = [
   { slug: "raisins", name: "Raisins", image: "/categories/raisins.jpg" },
   { slug: "dates", name: "Dates", image: "/categories/dates.jpg" },
   { slug: "figs", name: "Figs", image: "/categories/figs.jpg" },
+  { slug: "pumpkin-seeds", name: "Pumpkin Seeds", image: "/products/labels/pumpkin-seeds.webp" },
   { slug: "peanuts", name: "Peanuts", image: "/categories/peanuts.jpg" },
   { slug: "mixed-nuts", name: "Mixed Nuts", image: "/categories/mixed-nuts.jpg" },
   { slug: "gift-boxes", name: "Premium Gift Boxes", image: "/categories/gift-boxes.jpg" }

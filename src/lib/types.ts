@@ -1,6 +1,6 @@
 export type CategorySlug =
   | "almonds" | "cashews" | "pistachios" | "walnuts" | "raisins"
-  | "dates" | "figs" | "peanuts" | "mixed-nuts" | "gift-boxes";
+  | "pumpkin-seeds" | "dates" | "figs" | "peanuts" | "mixed-nuts" | "gift-boxes";
 
 export interface Variant {
   id: string;
